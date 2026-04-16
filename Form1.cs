@@ -24,7 +24,7 @@ namespace Ejercicio12_19881837
         {
             // Se crea el string de conexión a la base de datos
 
-            conBD.ConnectionString = @"Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\MINEDUCYT\Documents\Triangulos.accdb;Persist Security Info=False";
+            conBD.ConnectionString = @"Provider=Microsoft.ACE.OLEDB.16.0;Data Source=""C:\Users\MINEDUCYT\OneDrive\Documentos\Tecno Arci\Etapa de Informarse\Ejemplo Asíncrono\TriangulosA.accdb"";Persist Security Info=False";
             try
 
             {
@@ -154,7 +154,7 @@ namespace Ejercicio12_19881837
             activarAcciones();
         }
 
-        private void btnAceptar_Click(object sender, EventArgs e)
+        private async void btnAceptar_Click(object sender, EventArgs e)
         {
             if (sAccion == "Consulta")
             {
@@ -212,11 +212,12 @@ namespace Ejercicio12_19881837
                     oleComando.Parameters.AddWithValue("@Semiperimetro", s);
                     oleComando.Parameters.AddWithValue("@Area", area);
 
-                    // 5. Ejecutar
-                    oleComando.ExecuteNonQuery();
+                   
+                    await oleComando.ExecuteNonQueryAsync();
+                    await Task.Delay(8000);
 
-                    MessageBox.Show("¡Guardado con éxito!");
-
+                    MessageBox.Show("¡Guardado con éxito de forma asíncrona!");
+                    activarAcciones();
                     // Limpiar y resetear
                     txtLadoA.Clear(); txtLadoB.Clear(); txtLadoC.Clear();
                     txtSemiperimetro.Clear(); txtArea.Clear();
@@ -234,9 +235,11 @@ namespace Ejercicio12_19881837
                 {
                     String sConsulta = "DELETE FROM Triangulo WHERE Codigo=" + txtCodigo.Text;
                     OleDbCommand oleComando = new OleDbCommand(sConsulta, conBD);
-                    oleComando.ExecuteNonQuery();
-                    MessageBox.Show("Registro eliminado");
-                    txtCodigo.Clear();
+                    await oleComando.ExecuteNonQueryAsync();
+                    await Task.Delay(8000);
+                    MessageBox.Show("Registro eliminado de forma asincrona");
+                    txtLadoA.Clear(); txtLadoB.Clear(); txtLadoC.Clear();
+                    txtSemiperimetro.Clear(); txtArea.Clear();
                     activarAcciones();
                 }
                 catch (Exception) { MessageBox.Show("Error al eliminar"); }
@@ -265,8 +268,11 @@ namespace Ejercicio12_19881837
                     oleComando.Parameters.AddWithValue("@Area", area);
                     oleComando.Parameters.AddWithValue("@Codigo", txtCodigo.Text); // El Código va al final por el WHERE
 
-                    oleComando.ExecuteNonQuery();
-                    MessageBox.Show("¡Registro modificado correctamente!");
+                    await oleComando.ExecuteNonQueryAsync();
+                    await Task.Delay(8000);
+                    MessageBox.Show("¡Registro modificado de forma asincrona!");
+                    txtLadoA.Clear(); txtLadoB.Clear(); txtLadoC.Clear();
+                    txtSemiperimetro.Clear(); txtArea.Clear();
                     activarAcciones();
                 }
                 catch (Exception ex)
